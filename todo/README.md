@@ -85,7 +85,7 @@ To inspect the generated JavaScript for each state management example separately
 pnpm build:debug
 ```
 
-This writes an unminified build with source maps to `dist/`. `dist/index.html` links to `debug-jotai.html`, `debug-zustand.html`, and `debug-signals.html`; each page loads its own entry chunk (`assets/jotai.js`, `assets/zustand.js`, or `assets/signals.js`), while React and the shared mount helper live in a common chunk.
+This writes an unminified build with source maps to `dist/`. Open `dist/index.html` and choose Jotai, Zustand, or Signals; the page uses `?example=jotai`, `?example=zustand`, or `?example=signals` and dynamically loads `assets/jotai.js`, `assets/zustand.js`, or `assets/signals.js`, while React and the shared mount helper live in a common chunk.
 
 To preview the built output:
 

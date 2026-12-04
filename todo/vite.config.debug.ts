@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 
 const html = (name: string) => fileURLToPath(new URL(`./debug-${name}.html`, import.meta.url))
 
@@ -19,11 +20,26 @@ const signalsReactRuntimeSource = sourceNextToDist(
   signalsReactRequire.resolve('@preact/signals-react/runtime'),
 )
 
+const overviewHtml = readFileSync(
+  fileURLToPath(new URL('./debug-index.html', import.meta.url)),
+  'utf8',
+)
+
+// Emit a small landing page without making it a Rollup entry, so the three
+// example entries keep their own state management code instead of sharing it.
+const debugOverview = (): Plugin => ({
+  name: 'debug-overview',
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'index.html', source: overviewHtml })
+  },
+})
+
 // Debug build for reading the generated JavaScript of each state management
-// example on its own. It does not affect the regular `vite build` output.
+// example on its own. `pnpm build` uses this config; `pnpm build:prod` uses the
+// regular production config.
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), debugOverview()],
   resolve: {
     alias: [
       { find: /^@preact\/signals-core$/, replacement: signalsCoreSource },
@@ -32,7 +48,7 @@ export default defineConfig({
     ],
   },
   build: {
-    outDir: 'dist-debug',
+    outDir: 'dist',
     emptyOutDir: true,
     minify: false,
     sourcemap: true,

@@ -6,10 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "pnpm build:debug",
     "build:debug": "tsc -b && vite build --config vite.config.debug.ts --mode development",
-    "preview": "vite preview",
-    "preview:debug": "vite preview --config vite.config.debug.ts"
+    "build:prod": "tsc -b && vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@preact/signals-react": "^3.12.0",

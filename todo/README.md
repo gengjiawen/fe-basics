@@ -74,3 +74,19 @@ pnpm dev
 ```bash
 pnpm build
 ```
+
+## Debug Build
+
+To inspect the generated JavaScript for each state management example separately:
+
+```bash
+pnpm build:debug
+```
+
+This writes an unminified build with source maps to `dist-debug/`. Open `debug-jotai.html`, `debug-zustand.html`, or `debug-signals.html` from that directory; each page loads its own entry chunk (`assets/jotai.js`, `assets/zustand.js`, or `assets/signals.js`), while React and the shared mount helper live in a common chunk. The regular `dist/` build and the deployed site are unchanged.
+
+To preview the debug build:
+
+```bash
+pnpm preview:debug
+```

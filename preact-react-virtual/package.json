@@ -10,14 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tanstack/react-virtual": "^3.14.24",
+    "@tanstack/react-virtual": "^3.15.5",
     "preact": "^10.29.8"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
-    "@types/node": "^26.6.6",
-    "typescript": "~7.0.2",
-    "vite": "^8.3.5",
+    "@types/node": "^26.6.12",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6",
     "vite-plugin-singlefile": "^2.3.4"
   }
 }
